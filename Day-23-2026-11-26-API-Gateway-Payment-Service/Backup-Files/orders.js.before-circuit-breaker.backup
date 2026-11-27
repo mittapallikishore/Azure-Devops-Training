@@ -1,0 +1,151 @@
+
+const express = require("express");
+const router = express.Router();
+
+let orders = [
+    {
+        orderId: 501,
+        userId: 1,
+        productId: 101,
+        quantity: 2,
+        status: "Created"
+    }
+];
+
+router.get("/", (req, res) => {
+    res.json({ success: true, data: orders });
+});
+
+router.get("/:id", (req, res) => {
+    const order = orders.find(o => o.orderId === Number(req.params.id));
+
+    if (!order) {
+        return res.status(404).json({
+            success: false,
+            message: "Order not found"
+        });
+    }
+
+    res.json({ success: true, data: order });
+});
+
+router.post("/", (req, res) => {
+    const { userId, productId, quantity } = req.body;
+
+    if (
+        !Number.isInteger(userId) ||
+        !Number.isInteger(productId) ||
+        !Number.isInteger(quantity) ||
+        quantity <= 0
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Valid userId, productId and positive quantity are required"
+        });
+    }
+
+    const order = {
+        orderId: orders.length
+            ? Math.max(...orders.map(o => o.orderId)) + 1
+            : 501,
+        userId,
+        productId,
+        quantity,
+        status: "Created"
+    };
+
+    orders.push(order);
+    res.status(201).json({ success: true, data: order });
+});
+
+// Order Service discovers and calls Payment Service using Docker DNS
+router.post("/:id/pay", async (req, res) => {
+    const order = orders.find(
+        o => o.orderId === Number(req.params.id)
+    );
+
+    if (!order) {
+        return res.status(404).json({
+            success: false,
+            message: "Order not found"
+        });
+    }
+
+    try {
+        const response = await fetch("http://payment:4000/payments", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Request-ID": req.requestId || ""
+            },
+            body: JSON.stringify(order),
+            signal: AbortSignal.timeout(3000)
+        });
+
+        const paymentResult = await response.json();
+
+        if (!response.ok || !paymentResult.success) {
+            return res.status(502).json({
+                success: false,
+                message: "Payment Service rejected the request",
+                paymentResponse: paymentResult
+            });
+        }
+
+        order.status = "Paid";
+
+        res.json({
+            success: true,
+            message: "Payment completed successfully",
+            order,
+            payment: paymentResult
+        });
+    } catch (error) {
+        console.error(JSON.stringify({
+            service: "order-service",
+            request_id: req.requestId,
+            error: error.message
+        }));
+
+        res.status(503).json({
+            success: false,
+            message: "Payment Service is currently unavailable"
+        });
+    }
+});
+
+router.put("/:id", (req, res) => {
+    const order = orders.find(o => o.orderId === Number(req.params.id));
+
+    if (!order) {
+        return res.status(404).json({
+            success: false,
+            message: "Order not found"
+        });
+    }
+
+    const { quantity, status } = req.body;
+
+    if (quantity !== undefined) order.quantity = quantity;
+    if (status !== undefined) order.status = status;
+
+    res.json({ success: true, data: order });
+});
+
+router.delete("/:id", (req, res) => {
+    const index = orders.findIndex(
+        o => o.orderId === Number(req.params.id)
+    );
+
+    if (index === -1) {
+        return res.status(404).json({
+            success: false,
+            message: "Order not found"
+        });
+    }
+
+    orders.splice(index, 1);
+    res.status(204).end();
+});
+
+module.exports = router;
