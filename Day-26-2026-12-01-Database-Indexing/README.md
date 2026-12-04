@@ -1,5 +1,5 @@
 # Day 26 – Database Indexing
-**Date:** 01 December 2026  
+**Date:** 01 December 2026
 **Learning area:** Database concepts and performance optimization
 
 ## Overview
