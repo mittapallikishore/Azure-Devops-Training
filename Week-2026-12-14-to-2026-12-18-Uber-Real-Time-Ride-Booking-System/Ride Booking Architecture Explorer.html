@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ride Booking Architecture Explorer</title>
+<meta name="claude:search" content="An interactive architecture diagram of a ride-booking system. Click any component to highlight its connections and read its role, or play a 12-step workflow from ride request to payment and notification. Works like a system design explorer for Uber-style apps.">
+<style>
+:root{--bg:#fff;--fg:#0b0b0f;--mut:#4b5563;--card:#f1f3f5;--bd:#d1d5db;--line:#9ca3af;--hl:#06a85a;--k-client:#0b0b0f;--t-client:#fff;--k-gw:#276ef1;--t-gw:#fff;--k-rt:#06c167;--t-rt:#0b0b0f;--k-svc:#ffb020;--t-svc:#0b0b0f;--k-dl:#14b8a6;--t-dl:#0b0b0f;--k-data:#8b5cf6;--t-data:#fff;--k-obs:#4b5563;--t-obs:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--fg:#f3f4f6;--mut:#9ca3af;--card:#1a1d24;--bd:#2b303a;--line:#6b7280;--hl:#06c167;--k-client:#e5e7eb;--t-client:#0b0b0f;--k-obs:#6b7280;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--fg:#f3f4f6;--mut:#9ca3af;--card:#1a1d24;--bd:#2b303a;--line:#6b7280;--hl:#06c167;--k-client:#e5e7eb;--t-client:#0b0b0f;--k-obs:#6b7280;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:20px;margin:6px 0 6px}h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:16px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;max-width:1360px;margin:0 auto}
+@media (max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.dia{overflow-x:auto}.dia svg{display:block;width:100%;min-width:640px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px}
+.legend span{padding:3px 9px;border-radius:999px;font-weight:600}
+.node{cursor:pointer;transition:opacity .2s}.node rect{stroke:transparent;stroke-width:3;transition:stroke .2s}
+.node:focus{outline:none}.node:focus rect,.node.sel rect{stroke:var(--fg)}
+.node.on rect{stroke:var(--hl)}.node.dim{opacity:.22}
+.node text{pointer-events:none}.nl{font-size:14px;font-weight:700}.ns{font-size:10.5px;opacity:.9}
+.edge{fill:none;stroke:var(--line);stroke-width:1.6;marker-end:url(#ah);transition:opacity .2s}
+.edge.dim{opacity:.12}.edge.on{stroke:var(--hl);stroke-width:3;marker-end:url(#ahh);stroke-dasharray:7 6;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media (prefers-reduced-motion:reduce){.edge.on{animation:none}}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--fg);color:var(--bg)}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--hl)}
+.ctl{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--hl);border-color:var(--hl);color:#0b0b0f}
+.steps{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto}
+.st{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;color:var(--fg);font:inherit;font-size:13.5px;padding:5px 8px;border-radius:8px;cursor:pointer}
+.st b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-size:12px}
+.st.act{background:var(--bg);border-color:var(--hl)}.st.act b{background:var(--hl);color:#0b0b0f}
+.tech{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<h1>Ride Booking Architecture Explorer</h1>
+<p class="sub">Click any component to highlight its connections and read what it does. Or play the ride workflow step by step. Press Esc to reset.</p>
+<div class="wrap">
+  <div>
+    <div class="card dia"><svg id="svg" viewBox="0 0 920 650" role="img" aria-label="Ride booking system architecture">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--line)"/></marker>
+        <marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--hl)"/></marker>
+      </defs>
+      <g id="edges"></g><g id="nodes"></g>
+    </svg>
+    <div class="legend" id="legend"></div></div>
+  </div>
+  <div>
+    <div class="card" id="detail"></div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">Ride workflow</h3>
+      <div class="ctl"><button class="btn" id="prev">Back</button><button class="btn pri" id="play">Play</button><button class="btn" id="next">Next</button><button class="btn" id="reset">Reset</button></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</div>
+<script>
+const W=140,H=50;
+const KIND={client:'Client',gw:'Edge and gateway',rt:'Real-time path',svc:'Transactional service',dl:'Delivery',data:'Data and events',obs:'Platform'};
+const N={
+rider:{x:20,y:60,k:'client',l:'Rider app',s:'iOS · Android',role:'Where a passenger books, tracks and pays.',does:['Detects pickup and picks a destination','Shows fare estimate and live driver position','Receives status and receipt over WebSocket or push'],tech:'Mobile app · HTTPS · WebSocket'},
+driver:{x:20,y:160,k:'client',l:'Driver app',s:'iOS · Android',role:'Where a driver goes online and serves trips.',does:['Goes online or offline','Streams GPS about every 5 seconds','Receives and answers ride offers'],tech:'Mobile app · HTTPS · WebSocket'},
+edge:{x:190,y:100,h:70,k:'gw',l:'Edge',s:'DNS · CDN · WAF · LB · NGINX',role:'Front door that protects and balances all traffic.',does:['DNS and CDN for static assets only','WAF and DDoS protection','Load balancer and NGINX reverse proxy with TLS termination'],tech:'NGINX · cloud load balancer'},
+gw:{x:370,y:60,k:'gw',l:'API Gateway',s:'routing · JWT · limits',role:'Single entry point for client API calls.',does:['Validates JWT before routing','Rate limits with token bucket or sliding window','Routes each request to the right service'],tech:'Spring Cloud Gateway'},
+auth:{x:370,y:150,k:'svc',l:'Auth Service',s:'login · tokens',role:'Owns identity and access.',does:['Registers and logs in users','Issues and refreshes JWTs','Role-based access for passenger, driver and admin'],tech:'Spring Security · JWT · OAuth2'},
+ws:{x:370,y:300,k:'rt',l:'WebSocket Gateway',s:'live channels',role:'Pushes real-time updates to phones.',does:['Holds persistent connections to apps','Delivers offers, status and driver location','Handles heartbeats and reconnects'],tech:'WebSockets · shared pub/sub to scale'},
+ride:{x:550,y:20,k:'rt',l:'Ride Booking',s:'create · state',role:'Creates rides and owns their status.',does:['Validates the rider and creates the ride','Enforces legal status transitions (state machine)','Handles cancellation and ride retrieval'],tech:'Spring Boot · PostgreSQL'},
+match:{x:550,y:90,k:'rt',l:'Driver Matching',s:'search · reserve · offer',role:'Finds and secures the best driver.',does:['Searches nearby drivers in Redis Geo','Filters and ranks candidates','Reserves a driver atomically, sends the offer, retries the next candidate'],tech:'Redis Geo · atomic reservation'},
+loc:{x:550,y:160,k:'rt',l:'Location Service',s:'GPS ingest',role:'Takes in the GPS firehose.',does:['Receives driver GPS updates','Stores the latest position in Redis','Publishes location events to Kafka'],tech:'Redis · Kafka · Spring Boot'},
+pricing:{x:550,y:230,k:'svc',l:'Pricing Service',s:'fare · surge',role:'Calculates what a ride costs.',does:['Estimates the fare before booking','Computes the final fare from distance and time','Applies surge and vehicle category (strategy pattern)'],tech:'Strategy pattern · surge rules'},
+trip:{x:550,y:300,k:'svc',l:'Trip Management',s:'start · track · end',role:'Records the journey itself.',does:['Records arrival, start and completion','Tracks route and actual distance','Triggers final pricing and payment'],tech:'Spring Boot · PostgreSQL'},
+pay:{x:550,y:370,k:'svc',l:'Payment Service',s:'charge · refund',role:'Moves money safely.',does:['Creates a payment intent and charges via the gateway','Uses idempotency keys to prevent double charges','Handles webhooks, refunds and reconciliation'],tech:'Payment gateway adapter'},
+notif:{x:550,y:440,k:'dl',l:'Notification',s:'push · SMS · email',role:'Tells people what happened.',does:['Consumes ride and payment events','Sends push, SMS and email','Sends live updates through the WebSocket gateway'],tech:'Kafka consumer'},
+hist:{x:550,y:510,k:'dl',l:'Ride History',s:'completed trips',role:'Keeps the record of finished rides.',does:['Consumes events and stores completed journeys','Serves history to riders, drivers and admins'],tech:'Kafka consumer · PostgreSQL'},
+redis:{x:750,y:90,k:'data',l:'Redis',s:'geo · cache · locks',role:'Fast, ephemeral, geospatial data.',does:['Geospatial index of available drivers','Latest GPS position with a TTL','Short-lived driver reservation locks'],tech:'Redis Geo'},
+kafka:{x:750,y:300,k:'data',l:'Kafka',s:'event streaming',role:'Backbone for asynchronous events.',does:['Topics for ride, GPS and payment events','Consumer groups for notification, history and analytics','Retry topics and a dead letter queue'],tech:'Apache Kafka'},
+pg:{x:750,y:440,k:'data',l:'PostgreSQL',s:'durable data',role:'System of record for transactional data.',does:['Passengers, drivers, rides, trips and payments','Flyway migrations, indexes and constraints','Read replicas and backups'],tech:'PostgreSQL · JPA'},
+obs:{x:20,y:590,w:870,h:46,k:'obs',l:'Observability',s:'Prometheus · Grafana · OpenTelemetry · Jaeger · ELK',role:'Watches every service.',does:['Metrics in Prometheus, dashboards in Grafana','Traces with OpenTelemetry and Jaeger','Central logs and alerts'],tech:'Prometheus · Grafana · OpenTelemetry · Jaeger · ELK'}
+};
+const E=['rider>edge','driver>edge','edge>gw','edge>ws','gw>auth','gw>ride','gw>loc','gw>trip','ride>match','ride>pricing','ride>pg','ride>kafka','match>redis','match>ws','loc>redis','loc>kafka','trip>pricing','trip>pay','trip>pg','pay>kafka','pay>pg','kafka>notif','kafka>hist','notif>ws','hist>pg','ws>rider','ws>driver'];
+const STEPS=[
+{t:'Rider requests a ride',d:'The rider picks pickup and destination and submits over HTTPS. Traffic passes DNS, WAF and the load balancer to the gateway.',n:['rider','edge','gw'],e:['rider>edge','edge>gw']},
+{t:'Gateway authenticates',d:'The JWT is validated, rate limits are applied and the request is routed onward.',n:['gw','auth'],e:['gw>auth']},
+{t:'Ride created and priced',d:'Ride Booking validates the rider, asks Pricing for a fare estimate and stores the ride as REQUESTED.',n:['gw','ride','pricing','pg'],e:['gw>ride','ride>pricing','ride>pg']},
+{t:'Find nearby drivers',d:'Matching queries Redis Geo for drivers near the pickup and filters by availability and vehicle type.',n:['ride','match','redis'],e:['ride>match','match>redis']},
+{t:'Reserve a driver atomically',d:'The best candidate is reserved with a short expiry so no other request can take the same driver.',n:['match','redis'],e:['match>redis']},
+{t:'Offer sent to the driver',d:'The offer travels through the WebSocket gateway to the driver app. A timeout releases the driver and tries the next one.',n:['match','ws','driver'],e:['match>ws','ws>driver']},
+{t:'Driver accepts',d:'The acceptance returns through the edge and gateway. The ride moves to ACCEPTED and is saved.',n:['driver','edge','gw','ride','pg'],e:['driver>edge','edge>gw','gw>ride','ride>pg']},
+{t:'Live tracking',d:'Driver GPS goes to the Location Service, the latest position is kept in Redis and events stream to Kafka. The rider sees updates over WebSocket.',n:['driver','edge','gw','loc','redis','kafka','ws','rider'],e:['driver>edge','edge>gw','gw>loc','loc>redis','loc>kafka','ws>rider']},
+{t:'Trip starts and ends',d:'Trip Management records the start, the distance travelled and the completion.',n:['gw','trip','pg'],e:['gw>trip','trip>pg']},
+{t:'Final fare and payment',d:'Pricing computes the final fare. Payment charges with an idempotency key and records the result.',n:['trip','pricing','pay','pg'],e:['trip>pricing','trip>pay','pay>pg']},
+{t:'Events fan out',d:'Ride and payment events go to Kafka. Notification and History consume them independently.',n:['pay','kafka','notif','hist','pg'],e:['pay>kafka','kafka>notif','kafka>hist','hist>pg']},
+{t:'Rider is notified',d:'Notification pushes the receipt and final status through the WebSocket gateway or a push provider.',n:['notif','ws','rider'],e:['notif>ws','ws>rider']}
+];
+const S={sel:null,step:-1,timer:null};
+const $=id=>document.getElementById(id),NSV='http://www.w3.org/2000/svg';
+const sv=(t,a,p)=>{const e=document.createElementNS(NSV,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const h=(p,t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;p.appendChild(e);return e;};
+const P=id=>{const n=N[id];return{x:n.x,y:n.y,w:n.w||W,h:n.h||H};};
+function path(a,b){const A=P(a),B=P(b);let x1,y1,x2,y2,m;
+ if(Math.abs(A.x-B.x)<5){x1=A.x+A.w;y1=A.y+A.h/2;y2=B.y+B.h/2;const bl=26+Math.min(40,Math.abs(y2-y1)/8);return`M${x1} ${y1}C${x1+bl} ${y1} ${x1+bl} ${y2} ${x1} ${y2}`;}
+ if(B.x>A.x){x1=A.x+A.w;x2=B.x;}else{x1=A.x;x2=B.x+B.w;}
+ y1=A.y+A.h/2;y2=B.y+B.h/2;m=(x1+x2)/2;return`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
+const edgeEls={},nodeEls={};
+E.forEach(k=>{const[a,b]=k.split('>');edgeEls[k]=sv('path',{d:path(a,b),class:'edge'},$('edges'));});
+Object.keys(N).forEach(id=>{const n=N[id],p=P(id);
+ const g=sv('g',{class:'node',tabindex:0,role:'button','aria-label':n.l},$('nodes'));
+ sv('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:10,style:`fill:var(--k-${n.k})`},g);
+ const cx=p.x+p.w/2,t=(y,c,s)=>{const e=sv('text',{x:cx,y,'text-anchor':'middle',class:c,style:`fill:var(--t-${n.k})`},g);e.textContent=s;};
+ t(p.y+p.h/2-3,'nl',n.l);t(p.y+p.h/2+14,'ns',n.s);
+ g.addEventListener('click',ev=>{ev.stopPropagation();pick(id);});
+ g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(id);}});
+ nodeEls[id]=g;});
+Object.keys(KIND).forEach(k=>{const s=h($('legend'),'span','',KIND[k]);s.style.background=`var(--k-${k})`;s.style.color=`var(--t-${k})`;});
+$('svg').addEventListener('click',()=>reset());
+function act(){
+ if(S.step>=0){const s=STEPS[S.step];return{n:new Set(s.n),e:new Set(s.e)};}
+ if(S.sel==='obs')return{n:new Set(Object.keys(N).filter(k=>k!=='obs'&&N[k].k!=='client'&&N[k].k!=='data'&&N[k].k!=='gw').concat(['obs'])),e:new Set()};
+ if(S.sel){const n=new Set([S.sel]),e=new Set();E.forEach(k=>{const[a,b]=k.split('>');if(a===S.sel||b===S.sel){e.add(k);n.add(a);n.add(b);}});return{n,e};}
+ return null;}
+function render(){
+ const A=act();
+ Object.keys(nodeEls).forEach(id=>{const c=['node'];if(A){c.push(A.n.has(id)?'on':'dim');}if(S.sel===id)c.push('sel');nodeEls[id].setAttribute('class',c.join(' '));});
+ Object.keys(edgeEls).forEach(k=>{edgeEls[k].setAttribute('class','edge'+(A?(A.e.has(k)?' on':' dim'):''));});
+ detail();steps();}
+function chips(p,ids,fn,lab){const w=h(p,'div','chips');ids.forEach((id,i)=>{const b=h(w,'button','chip',lab?lab(id,i):N[id].l);b.addEventListener('click',()=>fn(id));});}
+function detail(){const p=$('detail');p.innerHTML='';
+ if(S.step>=0){const s=STEPS[S.step];h(p,'span','badge','Step '+(S.step+1)+' of '+STEPS.length);h(p,'h2','',s.t);h(p,'p','',s.d);h(p,'h3','','Components involved');chips(p,s.n,pick);return;}
+ if(S.sel){const n=N[S.sel];const b=h(p,'span','badge',KIND[n.k]);b.style.background=`var(--k-${n.k})`;b.style.color=`var(--t-${n.k})`;
+  h(p,'h2','',n.l);h(p,'p','',n.role);h(p,'h3','','What it does');const u=h(p,'ul');n.does.forEach(x=>h(u,'li','',x));
+  h(p,'h3','','Technology');h(p,'div','tech',n.tech);
+  if(S.sel==='obs'){h(p,'h3','','Monitors');h(p,'div','tech','Every service, queue and datastore in the platform.');}
+  else{const out=E.filter(k=>k.split('>')[0]===S.sel).map(k=>k.split('>')[1]),inn=E.filter(k=>k.split('>')[1]===S.sel).map(k=>k.split('>')[0]);
+   if(out.length){h(p,'h3','','Sends to');chips(p,out,pick);}if(inn.length){h(p,'h3','','Receives from');chips(p,inn,pick);}}
+  const used=STEPS.map((s,i)=>s.n.includes(S.sel)?i:-1).filter(i=>i>=0);
+  if(used.length){h(p,'h3','','Used in workflow steps');const w=h(p,'div','chips');used.forEach(i=>{const b=h(w,'button','chip','Step '+(i+1));b.addEventListener('click',()=>go(i));});}
+  return;}
+ h(p,'h2','','Start exploring');h(p,'p','','Select a component in the diagram to see its role, technology and connections, or press Play to follow one ride from request to receipt.');
+ h(p,'h3','','How to read it');const u=h(p,'ul');['Highlighted green lines show the active data flow','Faded components are not involved','Everything below the services is shared data and events'].forEach(x=>h(u,'li','',x));}
+function steps(){const p=$('steps');p.innerHTML='';STEPS.forEach((s,i)=>{const b=h(p,'button','st'+(S.step===i?' act':''));h(b,'b','',String(i+1));h(b,'span','',s.t);b.addEventListener('click',()=>{stop();go(i);});});}
+function stop(){if(S.timer){clearInterval(S.timer);S.timer=null;}$('play').textContent='Play';}
+function go(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));S.sel=null;render();}
+function pick(id){stop();S.step=-1;S.sel=id;render();}
+function reset(){stop();S.sel=null;S.step=-1;render();}
+$('prev').onclick=()=>{stop();go(S.step<0?0:S.step-1);};
+$('next').onclick=()=>{stop();go(S.step+1);};
+$('reset').onclick=reset;
+$('play').onclick=()=>{if(S.timer){stop();return;}if(S.step<0||S.step>=STEPS.length-1)go(0);$('play').textContent='Pause';
+ S.timer=setInterval(()=>{if(S.step>=STEPS.length-1){stop();return;}go(S.step+1);},3200);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')reset();});
+render();
+</script>
+</body>
+</html>

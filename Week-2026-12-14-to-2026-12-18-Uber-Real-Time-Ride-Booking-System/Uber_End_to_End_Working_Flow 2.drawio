@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-14T06:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="uber-working-flow" name="Uber End-to-End Working Flow">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;UBER-STYLE RIDE BOOKING — END-TO-END WORKING FLOW&lt;/b&gt;&lt;br/&gt;Numbered arrows show the actual request, processing, data and response sequence." style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2050" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane1" value="A. PASSENGER / DRIVER APPS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9e9e9e;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="2050" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="B. EDGE &amp; API ENTRY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9e9e9e;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="275" width="2050" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3" value="C. CORE RIDE MICROSERVICES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9e9e9e;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="2050" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane4" value="D. REAL-TIME LOCATION &amp; EVENT PIPELINE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9e9e9e;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="880" width="2050" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane5" value="E. DATABASES &amp; DURABLE STATE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9e9e9e;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1150" width="2050" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane6" value="F. EXTERNAL PROVIDERS &amp; OBSERVABILITY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9e9e9e;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1370" width="2050" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="papp" value="&lt;b&gt;Passenger App&lt;/b&gt;&lt;br/&gt;Pickup • Destination • Ride type&lt;br/&gt;Map • Ride status • Payment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="130" y="155" width="300" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dapp" value="&lt;b&gt;Driver App&lt;/b&gt;&lt;br/&gt;Online/offline • GPS • Accept/reject&lt;br/&gt;Arrive • Start • Complete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="155" width="330" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="appnote" value="Mobile apps use HTTPS for normal APIs and WebSockets for live ride/location updates." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="750" y="165" width="480" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="dns" value="1. DNS&lt;br/&gt;Resolve app API domain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="90" y="325" width="190" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="waf" value="2. WAF / DDoS&lt;br/&gt;Filter malicious traffic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="325" width="190" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="lb" value="3. Load Balancer&lt;br/&gt;Choose healthy ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="570" y="325" width="210" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="nginx" value="4. NGINX Ingress&lt;br/&gt;TLS termination • Reverse proxy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="325" width="230" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="gw" value="5. API Gateway&lt;br/&gt;JWT validation • Routing • Rate limits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="325" width="270" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth" value="6. Auth Service&lt;br/&gt;Verify identity / permissions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="325" width="230" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_note" value="CDN serves static app assets and map tiles where applicable; ride APIs go through secure API ingress." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1710" y="315" width="320" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="booking" value="7. Ride Booking Service&lt;br/&gt;Validate pickup/drop &amp; create REQUESTED ride" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="520" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="pricing" value="8. Pricing Service&lt;br/&gt;Estimate fare, distance, surge &amp; ETA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="520" width="260" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="matching" value="9. Driver Matching Service&lt;br/&gt;Find nearby eligible drivers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="520" width="280" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="driver" value="10. Driver Service&lt;br/&gt;Check online, vehicle, eligibility" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="520" width="270" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="reserve" value="11. Driver Reservation&lt;br/&gt;Atomic claim / compare-and-set" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="520" width="270" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dispatch" value="12. Dispatch / Offer Service&lt;br/&gt;Send offer; wait for accept/reject/timeout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="520" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="trip" value="16. Trip Management Service&lt;br/&gt;ARRIVED → IN_PROGRESS → COMPLETED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="690" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="farefinal" value="17. Final Fare Calculation&lt;br/&gt;Actual distance + time + adjustments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="690" width="260" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="payment" value="18. Payment Service&lt;br/&gt;Authorize / capture / reconcile idempotently" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="690" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="history" value="20. Ride History Service&lt;br/&gt;Persist receipt &amp; trip summary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="690" width="270" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="notify" value="21. Notification Service&lt;br/&gt;Push / SMS / email receipts &amp; updates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="690" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="support" value="Support / Safety Service&lt;br/&gt;Incident &amp; trip support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="690" width="200" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="matchingnote" value="&lt;b&gt;Matching loop:&lt;/b&gt;&lt;br/&gt;Try nearest candidate → offer ride → wait for response. If rejected or timed out, release reservation and try next candidate. If no driver is found, update passenger and retry/search later." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="790" width="720" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ws" value="WebSocket Gateway&lt;br/&gt;Persistent bidirectional connection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="935" width="300" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="loc" value="Location Service&lt;br/&gt;Ingest GPS • Validate • Throttle • Geofence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="935" width="330" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="redisgeo" value="Redis Geo + Presence&lt;br/&gt;Nearby driver index • Latest location • Availability TTL" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#d0e0e3;strokeColor=#0e8088;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="935" width="360" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="kafka" value="Kafka Event Bus&lt;br/&gt;RideRequested • DriverAssigned • TripStarted • TripCompleted • PaymentProcessed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="935" width="500" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="consumers" value="Consumers / Workers&lt;br/&gt;Notifications • History • Analytics • Reconciliation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="1030" width="500" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="realtime_note" value="Driver app streams GPS → Location Service → Redis Geo. Passenger receives selected driver updates over WebSocket. Kafka distributes durable business events asynchronously." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1030" width="1160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ridedb" value="Ride / Trip PostgreSQL&lt;br/&gt;Ride status • Assignment • Trip record" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#d0e0e3;strokeColor=#0e8088;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1200" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="userdb" value="Passenger / Driver PostgreSQL&lt;br/&gt;Profiles • Vehicles • Eligibility" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#d0e0e3;strokeColor=#0e8088;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="1200" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="paydb" value="Payment PostgreSQL&lt;br/&gt;Payment intent • Ledger • Status" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#d0e0e3;strokeColor=#0e8088;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1200" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="cache" value="Redis&lt;br/&gt;Idempotency keys • Sessions • Hot data" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#d0e0e3;strokeColor=#0e8088;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1200" width="260" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="readrep" value="Read Replicas / Analytics Store&lt;br/&gt;Read scaling • Reporting" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#d0e0e3;strokeColor=#0e8088;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="1200" width="340" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbnote" value="PostgreSQL is the durable source of truth for rides and payments. Redis accelerates ephemeral lookups; it does not replace transactional records." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1300" width="1780" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="maps" value="Maps / Routing Provider&lt;br/&gt;Route • Distance • ETA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1420" width="280" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="payprovider" value="External Payment Gateway&lt;br/&gt;UPI / Card / Wallet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1420" width="300" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="pushprovider" value="Push / SMS Provider&lt;br/&gt;FCM / APNs / SMS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1420" width="280" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="observability" value="Observability Platform&lt;br/&gt;Logs • Metrics • Traces • Alerts&lt;br/&gt;OpenTelemetry • Prometheus • Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="1410" width="420" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="runtime" value="Platform Runtime&lt;br/&gt;Kubernetes • Health checks • Autoscaling&lt;br/&gt;Service discovery • Service mesh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="1410" width="330" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n1" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="95" y="135" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="335" y="285" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="575" y="285" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="835" y="285" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="285" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1445" y="285" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n7" value="7" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="105" y="480" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n8" value="8" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="475" y="480" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n9" value="9" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="805" y="480" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n10" value="10" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="480" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n11" value="11" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="480" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n12" value="12" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1805" y="480" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n16" value="16" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="105" y="650" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n17" value="17" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="475" y="650" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n18" value="18" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="805" y="650" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n20" value="20" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="650" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n21" value="21" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a73e8;strokeColor=#1558b0;fontColor=#ffffff;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="650" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="f1" value="HTTPS request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="papp" target="dns">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="dns" target="waf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="waf" target="lb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="lb" target="nginx">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="nginx" target="gw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f6" value="Validate token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="gw" target="auth">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f7" value="Authorized request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="auth" target="booking">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f8" value="Get estimate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="booking" target="pricing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f9" value="Route / ETA lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="pricing" target="maps">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f10" value="Fare estimate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="pricing" target="booking">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f11" value="Create ride: REQUESTED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="booking" target="ridedb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f12" value="Find driver" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="booking" target="matching">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f13" value="Nearby candidates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="matching" target="redisgeo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f14" value="Validate candidate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="matching" target="driver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f15" value="Read driver / vehicle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="driver" target="userdb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f16" value="Try candidate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="matching" target="reserve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f17" value="Atomic reservation / lock" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="reserve" target="cache">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f18" value="Reservation succeeded" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="reserve" target="dispatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f19" value="Ride offer via WebSocket" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="dispatch" target="dapp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f20" value="Accept / reject" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="dapp" target="dispatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f21" value="Accepted → ASSIGNED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="dispatch" target="booking">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f22" value="Persist driver assignment" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="booking" target="ridedb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f23" value="GPS stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#9673a6;" edge="1" parent="1" source="dapp" target="ws">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f24" value="Location event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="ws" target="loc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f25" value="Update latest location" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="loc" target="redisgeo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f26" value="Optional location / geofence events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="loc" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f27" value="Selected driver location" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="loc" target="ws">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f28" value="Live map updates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#9673a6;" edge="1" parent="1" source="ws" target="papp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f29" value="Ride assigned / status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#9673a6;" edge="1" parent="1" source="booking" target="ws">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f30" value="Driver details / ETA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#9673a6;" edge="1" parent="1" source="ws" target="papp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f31" value="Arrived / Start / Complete" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="dapp" target="trip">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f32" value="Passenger confirmation / trip actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="papp" target="trip">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f33" value="Persist trip state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="trip" target="ridedb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f34" value="Trip completed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="trip" target="farefinal">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f35" value="Distance / route verification" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="farefinal" target="maps">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f36" value="Final amount" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="farefinal" target="payment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f37" value="Create payment intent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="payment" target="paydb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f38" value="Charge / capture" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="payment" target="payprovider">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f39" value="Success / failure callback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="payprovider" target="payment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f40" value="Persist payment status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="payment" target="paydb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f41" value="PaymentProcessed event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="payment" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f42" value="TripCompleted event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="trip" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f43" value="RideAssigned event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="booking" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f44" value="Async event delivery" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="kafka" target="consumers">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f45" value="Update trip history" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="consumers" target="history">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f46" value="Send receipt / trip update" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="consumers" target="notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f47" value="Push / SMS / email" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="notify" target="pushprovider">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f48" value="Read / write trip summary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;" edge="1" parent="1" source="history" target="ridedb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f49" value="Receipt / status notification" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;" edge="1" parent="1" source="notify" target="papp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel0" value="Logs / metrics / traces" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="gw" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="booking" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="matching" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="loc" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="trip" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="payment" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tel6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;dashed=1;strokeColor=#0288d1;" edge="1" parent="1" source="kafka" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Flow legend&lt;/b&gt;&lt;br/&gt;Solid arrows: synchronous request / response or direct processing&lt;br/&gt;Purple dashed: real-time WebSocket / GPS path&lt;br/&gt;Red dashed: asynchronous Kafka event path&lt;br/&gt;Blue dashed: telemetry&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Key consistency rule&lt;/b&gt;&lt;br/&gt;Driver reservation must be atomic. Payment operations must be idempotent. Ride and payment state changes must be durably recorded." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="935" width="180" height="255" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
