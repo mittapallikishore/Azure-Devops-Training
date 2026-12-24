@@ -15,4 +15,7 @@
 - Technology and Azure services are examples unless formally selected.
 - Exact performance/availability targets, RPO/RTO, cloud provider, stack and topology require confirmation.
 
-**Progress:** Phase 1 completed 21-Dec-2026; Phase 2 completed 22-Dec-2026. Next: Phase 3 – DevOps Architecture and Implementation.
+## Phase 4 – 24 December
+[CI/CD and Application Deployment](./Phase-4-2026-12-24-CI-CD-and-Application-Deployment/README.md): 45 topic documents covering Azure DevOps pipelines, CI/CD controls, containers, Kubernetes deployment, monitoring, IaC and end-to-end release workflow.
+
+**Progress:** Phase 1 completed 21-Dec-2026; Phase 2 completed 22-Dec-2026; Phase 3 completed 23-Dec-2026; Phase 4 learning documentation added 24-Dec-2026. Next: non-production practical CI/CD validation and the next project phase.
